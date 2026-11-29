@@ -54,12 +54,12 @@ function shell(preheader: string, bodyHtml: string): string {
     </td></tr>
   </table></td></tr></table></body></html>`;
 }
-const row = (inner: string) => `<tr><td style="padding:34px 40px">${inner}</td></tr>`;
+const row = (inner: string) => `<tr><td style="padding:22px 40px">${inner}</td></tr>`;
 const eyebrow = (t: string) => `<div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${C.gold2};margin-bottom:12px">${t}</div>`;
 const h = (t: string) => `<h1 style="font-family:${SERIF};font-weight:500;font-size:30px;line-height:1.12;color:${C.ink};margin:0 0 16px">${t}</h1>`;
 const p = (t: string) => `<p style="font-size:15px;line-height:1.75;color:#44514f;margin:0 0 16px">${t}</p>`;
 const rule = () => `<div style="width:46px;height:1px;background:${C.gold};margin:22px 0"></div>`;
-const cta = (label: string, href: string) => `<p style="margin:26px 0 4px"><a href="${href}" style="display:inline-block;font-family:${SANS};font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:${C.teal};text-decoration:none;border:1px solid ${C.teal};border-radius:4px;padding:14px 32px">${label} &nbsp;→</a></p>`;
+const cta = (label: string, href: string) => `<p style="margin:4px 0 2px"><a href="${href}" style="display:inline-block;font-family:${SANS};font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:${C.teal};text-decoration:none;border:1px solid ${C.teal};border-radius:4px;padding:14px 32px">${label} &nbsp;→</a></p>`;
 const heroImg = (src: string, alt: string) => `<tr><td style="padding:0"><img src="${SITE}/${src}" alt="${alt}" width="580" style="width:100%;max-width:580px;display:block;border:0"></td></tr>`;
 const codeStrip = () => `<tr><td style="padding:0 40px"><div style="background:${C.cream};border:1px dashed ${C.gold};border-radius:8px;padding:16px;text-align:center"><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${C.mut}">15% off your first order</div><div style="font-family:${SERIF};font-size:26px;letter-spacing:4px;color:${C.teal};margin-top:4px">ELEV8TIDE15</div></div></td></tr>`;
 
