@@ -44,7 +44,6 @@ function shell(preheader: string, bodyHtml: string): string {
       <div style="font-family:${SERIF};font-size:27px;letter-spacing:7px;color:${C.cream}">ELEV8<span style="color:${C.gold}">TIDE</span></div>
       <div style="font-size:9px;letter-spacing:3px;color:${C.gold};text-transform:uppercase;margin-top:7px">Elevate Wellness · Restore Confidence</div>
     </div>
-    <img src="${SITE}/img/email-hero.jpg" alt="ELEV8TIDE" width="600" style="width:100%;max-width:600px;display:block;border:0">
     ${bodyHtml}
     <div style="text-align:center;font-size:11px;color:${C.mut};line-height:1.7;padding:24px 30px">
       Elev8Tide Wellness LLC · <a href="mailto:hello@elev8tide.com" style="color:${C.gold}">hello@elev8tide.com</a><br>
@@ -76,13 +75,7 @@ function build(type: string, d: Record<string, unknown>) {
           <h1 style="font-family:${SERIF};font-weight:500;font-size:30px;color:${C.teal};margin:10px 0 4px">See what we built.</h1>
           <p style="font-size:15px;line-height:1.6;color:#3a4a4b;margin:0 0 20px">A private research supply built on one thing — <b>trust you can verify.</b> Take 90 seconds inside the Lab.</p>
         </div>
-        <a href="${SITE}/watch.html" style="display:block;text-decoration:none">
-          <div style="background:${C.ink};background-image:linear-gradient(135deg,#0B1E22,#16383c);padding:54px 20px;text-align:center;border-top:1px solid ${C.gold}">
-            <div style="width:74px;height:74px;line-height:74px;margin:0 auto 14px;border-radius:50%;background:${C.gold};color:${C.ink};font-size:30px">&#9654;</div>
-            <div style="font-family:${SERIF};font-size:22px;color:${C.cream};letter-spacing:1px">Watch: Inside the Lab</div>
-            <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.gold2};margin-top:6px">▶ Play · 90 sec</div>
-          </div>
-        </a>
+        <a href="${SITE}/watch.html" style="display:block;text-decoration:none"><img src="${SITE}/img/email-vsl-thumb.jpg" alt="Watch: Inside the Lab — 90 seconds" width="600" style="width:100%;max-width:600px;display:block;border:0"></a>
         <div style="background:#fff;padding:24px 30px 30px;text-align:center">
           ${codeBox()}
           <p style="margin:6px 0 20px">${btn("Enter the Lab →", SITE + "/lab.html")}</p>
