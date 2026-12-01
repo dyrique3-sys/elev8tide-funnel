@@ -85,7 +85,7 @@ header .demo{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#b
 <div id="app" style="display:none">
   <header>
     <div class="brand">ELEV8<b>TIDE</b> · Command Center</div>
-    <div class="panetog"><button id="tg-orders" class="on" onclick="switchPane('orders')">Orders</button><button id="tg-leads" onclick="switchPane('leads')">Leads</button></div>
+    <div class="panetog"><button id="tg-orders" class="on" onclick="switchPane('orders')">Orders</button><button id="tg-customers" onclick="switchPane('customers')">Customers</button><button id="tg-leads" onclick="switchPane('leads')">Leads</button></div>
     <div class="hactions"><button class="hbtn" onclick="refreshAll()">↻ Refresh</button><div class="demo" id="modeTag">● Demo mode</div><button class="hbtn" onclick="logout()">Log out</button></div>
   </header>
   <div class="wrap">
@@ -109,6 +109,26 @@ header .demo{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#b
       </div>
       <div id="leadsList"></div>
       <div class="note">Every funnel sign-up lands here — reach out, book the call, convert them to an order.</div>
+    </div>
+    <div id="customersPane" style="display:none">
+      <div class="stats">
+        <div class="stat"><div class="n" id="c-total">0</div><div class="l">Customers</div></div>
+        <div class="stat"><div class="n" id="c-repeat">0</div><div class="l">Repeat buyers</div></div>
+        <div class="stat"><div class="n" id="c-rev">$0</div><div class="l">Customer revenue</div></div>
+        <div class="stat"><div class="n" id="c-goals">0</div><div class="l">With a goal set</div></div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px">
+        <div style="font-family:'Jost';font-weight:600;margin-bottom:10px;color:#13302e">+ Add a current customer</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <input id="ac-name" placeholder="Name" style="flex:1;min-width:130px;border:1px solid var(--line);border-radius:9px;padding:10px;font-family:'Jost';font-size:13px">
+          <input id="ac-email" placeholder="Email" style="flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:10px;font-family:'Jost';font-size:13px">
+          <input id="ac-phone" placeholder="Phone" style="flex:1;min-width:120px;border:1px solid var(--line);border-radius:9px;padding:10px;font-family:'Jost';font-size:13px">
+          <select id="ac-goal" style="border:1px solid var(--line);border-radius:9px;padding:10px;font-family:'Jost';font-size:13px"><option value="">Goal…</option><option>Weight Management</option><option>Energy &amp; Performance</option><option>Beauty &amp; Anti-Aging</option><option>Recovery &amp; Healing</option><option>General Wellness</option></select>
+          <button class="ship" onclick="addCustomer()">Add</button>
+        </div>
+      </div>
+      <div id="custList"></div>
+      <div class="note">Every customer in one place — their goal, their orders, and your notes. Serve them, follow up, and keep up with each one. Notes save to this device.</div>
     </div>
   </div>
 </div>
@@ -228,11 +248,56 @@ setInterval(function(){ var a=document.getElementById('app'); if(a&&a.style.disp
 /* ---------- LEADS ---------- */
 var curPane='orders', leads=[];
 function switchPane(p){ curPane=p;
-  document.getElementById('ordersPane').style.display=p==='orders'?'block':'none';
-  document.getElementById('leadsPane').style.display=p==='leads'?'block':'none';
-  document.getElementById('tg-orders').className=p==='orders'?'on':'';
-  document.getElementById('tg-leads').className=p==='leads'?'on':'';
-  if(p==='leads') loadLeads();
+  ['orders','customers','leads'].forEach(function(x){ var pane=document.getElementById(x+'Pane'); if(pane)pane.style.display=p===x?'block':'none'; var tg=document.getElementById('tg-'+x); if(tg)tg.className=p===x?'on':''; });
+  if(p==='leads') loadLeads(); if(p==='customers') loadCustomers();
+}
+
+/* ---------- CUSTOMERS (CRM: goals + orders in one place) ---------- */
+function custNotes(){ try{return JSON.parse(localStorage.getItem('e8.custnotes')||'{}');}catch(e){return {};} }
+function saveNote(email,val){ var n=custNotes(); n[(email||'').toLowerCase()]=val; try{localStorage.setItem('e8.custnotes',JSON.stringify(n));}catch(e){} }
+function ckey(e,p){ return ((e||p||'')+'').toLowerCase().trim(); }
+function buildCustomers(){
+  var map={};
+  leads.forEach(function(l){ var k=ckey(l.email,l.phone); if(!k)return; if(!map[k])map[k]={name:l.name||'',email:l.email||'',phone:l.phone||'',goal:l.goal||'',orders:[],spent:0,last:l.created_at}; else{ if(!map[k].goal&&l.goal)map[k].goal=l.goal; if(!map[k].name&&l.name)map[k].name=l.name; } });
+  orders.forEach(function(o){ var k=ckey(o.email,o.phone); if(!k)return; if(!map[k])map[k]={name:o.name||'',email:o.email||'',phone:o.phone||'',goal:'',orders:[],spent:0,last:o.created}; var c=map[k]; if(!c.name&&o.name)c.name=o.name; if(!c.email&&o.email)c.email=o.email; if(!c.phone&&o.phone)c.phone=o.phone; c.orders.push(o); if(o.pay==='confirmed')c.spent+=(o.total||0); try{ if(new Date(o.created)>new Date(c.last))c.last=o.created; }catch(e){} });
+  var notes=custNotes();
+  return Object.keys(map).map(function(k){ var c=map[k]; c.note=notes[(c.email||'').toLowerCase()]||''; return c; }).sort(function(a,b){ return new Date(b.last||0)-new Date(a.last||0); });
+}
+function loadCustomers(){
+  if(!(SB.url&&SB.anon)){ renderCustomers(); return; }
+  var done=0, H={headers:{'apikey':SB.anon,'Authorization':'Bearer '+(window._sbtok||SB.anon)}};
+  function go(){ if(++done>=2) renderCustomers(); }
+  fetch(SB.url.replace(/\/$/,'')+'/rest/v1/leads?select=*&order=created_at.desc',H).then(function(r){return r.json();}).then(function(d){ leads=Array.isArray(d)?d:[]; go(); }).catch(go);
+  fetch(SB.url.replace(/\/$/,'')+'/rest/v1/orders?select=*&order=created_at.desc',H).then(function(r){return r.json();}).then(function(d){ orders=(d||[]).map(function(x){return norm(x,'sb');}); go(); }).catch(go);
+}
+function renderCustomers(){
+  var list=buildCustomers();
+  document.getElementById('c-total').textContent=list.length;
+  document.getElementById('c-repeat').textContent=list.filter(function(c){return c.orders.length>1;}).length;
+  document.getElementById('c-rev').textContent=money(list.reduce(function(s,c){return s+c.spent;},0));
+  document.getElementById('c-goals').textContent=list.filter(function(c){return c.goal;}).length;
+  var L=document.getElementById('custList');
+  if(!list.length){ L.innerHTML='<div class="empty">No customers yet.<br>They appear as leads and orders come in — or add your current customers above.</div>'; return; }
+  L.innerHTML=list.map(function(c,i){
+    var dt=''; try{dt=new Date(c.last).toLocaleDateString();}catch(e){}
+    var oh=c.orders.length?c.orders.map(function(o){ return '<div class="it"><span>#'+o.num+' · '+((o.items||[]).map(function(x){return x.n+'×'+x.q;}).join(', ')||'—')+'</span><span>'+money(o.total)+' '+(o.pay==='confirmed'?'✓':'⏳')+'</span></div>'; }).join(''):'<div class="it"><span style="color:var(--mut)">No orders yet — on your list</span></div>';
+    return '<div class="order"><div class="top"><div><div class="onum" style="font-size:19px">'+(c.name||'—')+'</div><div class="date">Last activity '+dt+'</div></div><div class="badges"><span class="badge b-paid">'+c.orders.length+' order'+(c.orders.length===1?'':'s')+'</span>'+(c.goal?'<span class="badge b-wait">'+c.goal+'</span>':'')+'</div></div>'+
+      '<div class="cust"><div class="blk"><div class="k">Contact</div><a href="mailto:'+c.email+'">'+(c.email||'—')+'</a> · <a href="tel:'+c.phone+'">'+(c.phone||'')+'</a></div>'+
+      '<div class="blk"><div class="k">Goal</div>'+(c.goal||'—')+'</div>'+
+      '<div class="blk"><div class="k">Total spent</div>'+money(c.spent)+'</div></div>'+
+      '<div class="items">'+oh+'</div>'+
+      '<div class="acts" style="flex-direction:column;align-items:stretch"><textarea id="note-'+i+'" placeholder="Notes — follow-ups, reorders, questions they asked…" style="width:100%;min-height:52px;border:1px solid var(--line);border-radius:9px;padding:10px;font-family:Jost;font-size:13px">'+(c.note||'')+'</textarea><button class="ship" style="margin-top:8px" onclick="saveNote(\''+(c.email||'').replace(/\x27/g,"")+'\',document.getElementById(\'note-'+i+'\').value);this.textContent=\'Saved ✓\';var b=this;setTimeout(function(){b.textContent=\'Save note\';},1200)">Save note</button></div></div>';
+  }).join('');
+}
+function addCustomer(){
+  var n=(document.getElementById('ac-name').value||'').trim(), e=(document.getElementById('ac-email').value||'').trim(), p=(document.getElementById('ac-phone').value||'').trim(), g=document.getElementById('ac-goal').value;
+  if(!e&&!p){ alert('Add at least an email or a phone number.'); return; }
+  var body={name:n,email:e,phone:p,goal:g,source:'added by owner',wants_call:'no'};
+  if(SB.url&&SB.anon){
+    fetch(SB.url.replace(/\/$/,'')+'/rest/v1/leads',{method:'POST',headers:{'apikey':SB.anon,'Authorization':'Bearer '+(window._sbtok||SB.anon),'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body)})
+      .then(function(r){ if(r.ok){ ['ac-name','ac-email','ac-phone'].forEach(function(id){document.getElementById(id).value='';}); document.getElementById('ac-goal').value=''; loadCustomers(); } else { alert('Could not add — please try again.'); } })
+      .catch(function(){ alert('Network error — try again.'); });
+  }
 }
 function loadLeads(){
   if(SB.url&&SB.anon){
