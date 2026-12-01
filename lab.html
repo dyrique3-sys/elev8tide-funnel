@@ -605,7 +605,7 @@ body{font-family:'Jost',sans-serif;background:#05090C;color:var(--ink);overflow:
       <button class="payopt" id="pay-cashapp"><span class="ic" style="background:#00C244">$</span><span><span class="nm">Cash App</span><br><span class="d">Opens Cash App with your total pre-filled</span></span></button>
       <button class="payopt" id="pay-venmo"><span class="ic" style="background:#3D95CE">V</span><span><span class="nm">Venmo</span><br><span class="d">Opens Venmo — enter total &amp; add your order #</span></span></button>
       <div class="payopt" style="cursor:default;display:block"><div style="display:flex;align-items:center;gap:12px"><span class="ic" style="background:#6B1FC4">Z</span><span><span class="nm">Zelle</span><br><span class="d">Send in your bank app to the handle below</span></span></div><div class="copyrow"><input id="zelle" readonly value="elev8tide@gmail.com"><button onclick="copyVal('zelle',this)">Copy</button></div></div>
-      <div class="payopt" style="cursor:default;display:block"><div style="display:flex;align-items:center;gap:12px"><span class="ic" style="background:#000">&#63743;</span><span><span class="nm">Apple Pay</span><br><span class="d">Send via Messages to the number below</span></span></div><div class="copyrow"><input id="apay" readonly value="(954) 830-8252"><button onclick="copyVal('apay',this)">Copy</button></div></div>
+      <div class="payopt" style="cursor:default;display:block"><div style="display:flex;align-items:center;gap:12px"><span class="ic" style="background:#000">&#63743;</span><span><span class="nm">Apple Pay</span><br><span class="d">Send via Messages to the number below</span></span></div><div class="copyrow"><input id="apay" readonly value="(305) 699-6214"><button onclick="copyVal('apay',this)">Copy</button></div></div>
       <label class="cochk confirmchk"><input type="checkbox" id="c-paid" onchange="syncPaid()"><span>I've sent the payment and put my <b>order number in the note.</b></span></label>
       <button class="done" id="doneBtn" disabled onclick="finishOrder()">I've sent payment →</button>
       <button class="coback" onclick="showPane('form')">‹ Edit details</button>
@@ -687,7 +687,7 @@ function renderCatalog(){
       h+='<div class="l2card" onclick="openDetail('+gi+','+pi+')">'+
          '<div class="im"><span class="tag">Research Use</span>'+(p.reg?'<span class="sale">Limited Time</span>':'')+'<img src="'+p.img+'" alt="'+p.n+'" loading="lazy"></div>'+
          '<div class="bd"><div class="nm">'+p.n+'</div><div class="ds">'+p.f+'</div>'+
-         '<div class="row"><div class="pr">'+(p.reg?'<span class="reg">$'+p.reg+'</span>':'')+'$'+p.p+(p.reg?'<span class="save">Save $'+(p.reg-p.p)+'</span>':'')+'</div>'+
+         '<div class="row"><div class="pr">'+(p.reg?'<span class="reg">$'+p.reg+'</span>':'')+'$'+p.p+' USD'+(p.reg?'<span class="save">Save $'+(p.reg-p.p)+'</span>':'')+'</div>'+
          '<button class="adc" aria-label="Add to cart" onclick="quickAdd(event,'+gi+','+pi+')">'+CART_SVG+'</button></div></div></div>';
     });
   });
@@ -803,7 +803,7 @@ function openDetail(gi,pi){
   document.getElementById('dRoom').textContent=curGoal.name;
   document.getElementById('dName').textContent=dProd.n;
   document.getElementById('dFocus').textContent=dProd.f;
-  document.getElementById('dPrice').innerHTML=(dProd.reg?'<span class="reg">$'+dProd.reg+'</span>':'')+'$'+dProd.p;
+  document.getElementById('dPrice').innerHTML=(dProd.reg?'<span class="reg">$'+dProd.reg+'</span>':'')+'$'+dProd.p+' USD';
   document.getElementById('dDesc').innerHTML=buildDesc(dProd);
   document.getElementById('dQ').textContent='1';
   document.getElementById('dAdd').style.display='block';
