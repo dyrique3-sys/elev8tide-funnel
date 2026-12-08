@@ -628,32 +628,29 @@ body{font-family:'Jost',sans-serif;background:#05090C;color:var(--ink);overflow:
 <script>
 /* ===================== DATA ===================== */
 var GOALS=[
-  {name:'The Complete Stack', focus:'Every research category in one', img:'img/v-complete.jpg', products:[
-    {n:'The Complete Elev8 Stack', f:'Tirz + NAD+ + GHK-Cu + Glutathione + Bac Water', p:549, reg:695, img:'img/v-complete.jpg'}
-  ]},
-  {name:'Metabolic', focus:'Weight & metabolic research', img:'img/v-weight.jpg', products:[
-    {n:'Weight & Metabolic Stack', f:'Tirzepatide + Tesamorelin + Bac Water', p:269, reg:315, img:'img/v-weight.jpg'},
-    {n:'Advanced Metabolic Stack', f:'Retatrutide + Tesamorelin + Bac Water', p:369, reg:440, img:'img/v-advanced.jpg'},
-    {n:'Tirzepatide', f:'Research-grade · 10–30mg', p:150, img:'img/v-tirzepatide.jpg'},
-    {n:'Retatrutide', f:'Research-grade · 10–30mg', p:175, img:'img/v-retatrutide.jpg'}
+  {name:'Weight Management', focus:'Weight & metabolic research', img:'img/v-weight.jpg', products:[
+    {n:'Tirzepatide 10mg', base:'Tirzepatide', f:'Research-grade · 10mg', p:150, img:'img/v-tirzepatide.jpg'},
+    {n:'Tirzepatide 20mg', base:'Tirzepatide', f:'Research-grade · 20mg', p:200, img:'img/v-tirzepatide.jpg'},
+    {n:'Tirzepatide 30mg', base:'Tirzepatide', f:'Research-grade · 30mg', p:275, img:'img/v-tirzepatide.jpg'},
+    {n:'Retatrutide 10mg', base:'Retatrutide', f:'Research-grade · 10mg', p:175, img:'img/v-retatrutide.jpg'},
+    {n:'Retatrutide 20mg', base:'Retatrutide', f:'Research-grade · 20mg', p:250, img:'img/v-retatrutide.jpg'},
+    {n:'Retatrutide 30mg', base:'Retatrutide', f:'Research-grade · 30mg', p:325, img:'img/v-retatrutide.jpg'}
   ]},
   {name:'Energy & Performance', focus:'Focus, drive & output research', img:'img/v-energy.jpg', products:[
-    {n:'Energy & Performance Stack', f:'MOTS-C + NAD+ + Semax', p:275, reg:325, img:'img/v-energy.jpg'},
     {n:'Tesamorelin', f:'10mg', p:90, img:'img/v-tesamorelin.jpg'},
     {n:'MOTS-C', f:'10mg', p:80, img:'img/v-motsc.jpg'},
     {n:'NAD+', f:'500mg', p:150, img:'img/v-nad.jpg'},
-    {n:'Semax', f:'10mg', p:95, img:'img/v-semax.jpg'}
+    {n:'Semax', f:'10mg', p:95, img:'img/v-semax.jpg'},
+    {n:'Vitamin B-12', base:'Vitamin B-12', f:'Research-grade', p:70, img:'img/v-complete.jpg'}
   ]},
-  {name:'Anti-Aging & Beauty', focus:'Skin, hair & longevity research', img:'img/v-beauty.jpg', products:[
-    {n:'Beauty & Anti-Aging Stack', f:'GHK-Cu + Glutathione + Bac Water', p:289, reg:345, img:'img/v-beauty.jpg'},
+  {name:'Beauty & Anti-Aging', focus:'Skin, hair & longevity research', img:'img/v-beauty.jpg', products:[
     {n:'GHK-Cu', f:'50mg', p:120, img:'img/v-ghkcu.jpg'},
     {n:'Glutathione', f:'1500mg', p:200, img:'img/v-glutathione.jpg'}
   ]},
   {name:'Recovery & Healing', focus:'Repair & recovery research', img:'img/v-recovery.jpg', products:[
-    {n:'Recovery & Healing Stack', f:'BPC-157 + NAD+ + Bac Water', p:225, reg:265, img:'img/v-recovery.jpg'},
     {n:'BPC-157', f:'10mg', p:90, img:'img/v-bpc157.jpg'}
   ]},
-  {name:'Supplies', focus:'Research essentials', img:'img/v-complete.jpg', products:[
+  {name:'Supplies', focus:'Research essentials', img:'img/v-bacwater.jpg', products:[
     {n:'Bacteriostatic Water', f:'30ml', p:25, img:'img/v-bacwater.jpg'}
   ]}
 ];
@@ -748,12 +745,13 @@ function renderProdGrid(){
 var dProd=null, dq=1;
 /* HLX-style clinical specs (research-use framing; COA numbers filled from Nashay's real COAs) */
 var SPECS={
- 'Tirzepatide':{form:'Lyophilized powder',amt:'10 mg, 30 mg'},
- 'Retatrutide':{form:'Lyophilized powder',amt:'10 mg, 30 mg'},
+ 'Tirzepatide':{form:'Lyophilized powder',amt:'10 mg, 20 mg, 30 mg'},
+ 'Retatrutide':{form:'Lyophilized powder',amt:'10 mg, 20 mg, 30 mg'},
  'Tesamorelin':{form:'Lyophilized powder',amt:'10 mg'},
  'MOTS-C':{form:'Lyophilized powder',amt:'10 mg'},
  'NAD+':{form:'Lyophilized powder',amt:'500 mg'},
  'Semax':{form:'Lyophilized powder',amt:'10 mg'},
+ 'Vitamin B-12':{form:'Research-grade',amt:'Research-grade'},
  'GHK-Cu':{form:'Lyophilized powder',amt:'50 mg'},
  'Glutathione':{form:'Lyophilized powder',amt:'1500 mg'},
  'BPC-157':{form:'Lyophilized powder',amt:'10 mg'},
@@ -768,13 +766,7 @@ var COA_MAP={
  'Semax':[{l:'View COA',f:'coa/XA10_COA_opt.pdf'}],
  'GHK-Cu':[{l:'View COA',f:'coa/CU50_COA_opt.pdf'}],
  'Glutathione':[{l:'View COA',f:'coa/GTT1500_COA_opt.pdf'}],
- 'BPC-157':[{l:'View COA',f:'coa/BC10_COA_opt.pdf'}],
- 'The Complete Elev8 Stack':[{l:'Tirzepatide',f:'coa/TR10_COA.pdf'},{l:'NAD+',f:'coa/NAD500_COA.pdf'},{l:'GHK-Cu',f:'coa/CU50_COA_opt.pdf'},{l:'Glutathione',f:'coa/GTT1500_COA_opt.pdf'}],
- 'Weight & Metabolic Stack':[{l:'Tirzepatide',f:'coa/TR10_COA.pdf'},{l:'Tesamorelin',f:'coa/TESA10_COA.pdf'}],
- 'Advanced Metabolic Stack':[{l:'Retatrutide',f:'coa/RT30_COA.pdf'},{l:'Tesamorelin',f:'coa/TESA10_COA.pdf'}],
- 'Energy & Performance Stack':[{l:'MOTS-C',f:'coa/MS10_COA.pdf'},{l:'NAD+',f:'coa/NAD500_COA.pdf'},{l:'Semax',f:'coa/XA10_COA_opt.pdf'}],
- 'Beauty & Anti-Aging Stack':[{l:'GHK-Cu',f:'coa/CU50_COA_opt.pdf'},{l:'Glutathione',f:'coa/GTT1500_COA_opt.pdf'}],
- 'Recovery & Healing Stack':[{l:'BPC-157',f:'coa/BC10_COA_opt.pdf'},{l:'NAD+',f:'coa/NAD500_COA.pdf'}]
+ 'BPC-157':[{l:'View COA',f:'coa/BC10_COA_opt.pdf'}]
 };
 function coaLinks(name){
   var list=COA_MAP[name]; if(!list||!list.length) return '';
@@ -784,7 +776,7 @@ function coaLinks(name){
   return h+'</div></div>';
 }
 function buildDesc(p){
-  var isStack=/stack/i.test(p.n), s=SPECS[p.n], rows='';
+  var isStack=/stack/i.test(p.n), s=SPECS[p.base||p.n], rows='';
   var intro = isStack
     ? p.n+' is supplied as a curated set of laboratory materials for research use ('+p.f+'). Preparation methods and concentrations are determined by the purchasing laboratory’s own validated procedures — ELEV8TIDE does not provide preparation instructions.'
     : p.n+' is supplied as a laboratory material for preparing research solutions. Preparation methods and concentrations are determined by the purchasing laboratory’s own validated procedures — ELEV8TIDE does not provide preparation instructions.';
@@ -794,7 +786,7 @@ function buildDesc(p){
   return '<div class="d-sec">Description</div>'+
     '<p class="d-ptxt">'+intro+'</p>'+
     '<table class="spectable">'+rows+'</table>'+
-    coaLinks(p.n)+
+    coaLinks(p.base||p.n)+
     '<p class="d-dis">'+p.n+' is sold strictly as a research material. It is not a drug, food, supplement or cosmetic, and it is not for human or veterinary use. <b>Research use only — not for human or veterinary consumption. 21+.</b></p>';
 }
 function openDetail(gi,pi){
@@ -846,7 +838,7 @@ function renderCart(){
   document.getElementById('toFormBtn').disabled=false;
   /* upsell — recommend add-ons not already in cart */
   var flat=[]; GOALS.forEach(function(g,gi){ g.products.forEach(function(p,pi){ flat.push({p:p,gi:gi,pi:pi}); }); });
-  var recs=[], want=['Bacteriostatic Water','NAD+','The Complete Elev8 Stack','GHK-Cu'];
+  var recs=[], want=['Bacteriostatic Water','NAD+','GHK-Cu'];
   want.forEach(function(nm){ if(recs.length<2){ var f=flat.filter(function(x){return x.p.n===nm && !cart[x.p.n];})[0]; if(f) recs.push(f); } });
   flat.forEach(function(x){ if(recs.length<2 && !cart[x.p.n] && recs.indexOf(x)<0) recs.push(x); });
   if(up && recs.length){
